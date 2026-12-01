@@ -1,0 +1,50 @@
+/* Hood Cabals / HCI — design tokens. Framework-agnostic (works in Nuxt, Next, plain). */
+:root {
+  /* color */
+  --bg:        #050505;   /* page */
+  --panel:     #0B0F0A;   /* cards */
+  --panel-2:   #0E140B;   /* raised */
+  --lime:      #B8F400;   /* primary */
+  --lime-glow: #D4FF3A;   /* bright / hover */
+  --lime-dim:  #7FB000;   /* gradient bottom */
+  --ink:       #F4F7EE;   /* headline text */
+  --muted:     #8A9A80;   /* body / labels */
+  --line:      rgba(184,244,0,0.22);   /* hairline borders */
+  --line-soft: rgba(184,244,0,0.10);
+  --up:   #7CF59A;  --down: #FF5C5C;    /* market only */
+
+  /* type */
+  --font-display: "Unbounded","Arial Black",sans-serif;   /* HOOD CABALS */
+  --font-head:    "Chakra Petch",sans-serif;              /* section titles / labels */
+  --font-body:    "Inter",system-ui,sans-serif;
+  --font-mono:    "JetBrains Mono",ui-monospace,monospace; /* numbers / terminal */
+
+  /* shape + motion */
+  --chamfer: 14px;                     /* clip-path corner cut */
+  --glow:   0 0 24px rgba(184,244,0,0.35);
+  --glow-strong: 0 0 40px rgba(212,255,58,0.55);
+  --ease:   cubic-bezier(0.22,1,0.36,1);   /* "liquid" ease-out */
+  --ease-in-out: cubic-bezier(0.65,0,0.35,1);
+  --dur: 0.5s;
+}
+
+/* chamfered panel corners */
+.hc-chamfer { clip-path: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer)); }
+
+/* a reusable panel */
+.hc-panel {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 40px rgba(184,244,0,0.04);
+}
+
+/* primary button */
+.hc-btn {
+  font-family: var(--font-head); font-weight:700; letter-spacing:.5px; text-transform:uppercase;
+  background: var(--lime); color:#050505; border:none; padding:.8rem 1.3rem;
+  clip-path: polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), filter var(--dur) var(--ease);
+}
+.hc-btn:hover { transform: translateY(-1px) skewX(-4deg); box-shadow: var(--glow-strong); filter: brightness(1.05); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: .01ms !important; } }

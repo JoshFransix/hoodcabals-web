@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120" fill="none" role="img" aria-label="HCI">
+  <defs>
+    <filter id="hciG" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#hciG)" stroke="#D4FF3A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- H with circuit nodes -->
+    <path d="M18 20 18 100 M58 20 58 100 M18 60 58 60"/>
+    <circle cx="18" cy="20" r="4.5" fill="#D4FF3A"/><circle cx="58" cy="100" r="4.5" fill="#D4FF3A"/>
+    <!-- C -->
+    <path d="M150 34 C120 18 92 36 92 60 C92 84 120 102 150 86"/>
+    <!-- I -->
+    <path d="M186 20 186 100"/><circle cx="186" cy="60" r="4.5" fill="#D4FF3A"/>
+    <!-- trace -->
+    <path d="M58 86 78 86 78 60" stroke-opacity="0.45" stroke-width="3.5"/>
+  </g>
+</svg>

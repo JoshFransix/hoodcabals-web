@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" fill="none" role="img" aria-label="HOOD CABALS">
+  <defs>
+    <linearGradient id="lkLime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4FF3A"/><stop offset="1" stop-color="#8FC400"/>
+    </linearGradient>
+  </defs>
+  <!-- mark -->
+  <g transform="translate(6 6) scale(0.76)">
+    <path d="M64 6 115 35 115 93 64 122 13 93 13 35Z" fill="#0A0D0A" stroke="url(#lkLime)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64 28 C44 30 33 46 34 70 L41 92 L52 86 C48 74 49 58 64 52 C79 58 80 74 76 86 L87 92 L94 70 C95 46 84 30 64 28Z" fill="url(#lkLime)" fill-opacity="0.14" stroke="url(#lkLime)" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M64 50 C53 54 52 66 55 80 L64 96 L73 80 C76 66 75 54 64 50Z" fill="#050605"/>
+    <path d="M56 66 61 63 61 69Z" fill="#D4FF3A"/><path d="M72 66 67 63 67 69Z" fill="#D4FF3A"/>
+  </g>
+  <!-- wordmark (as text; swap your webfont family in) -->
+  <text x="112" y="50" font-family="'Unbounded','Arial Black',sans-serif" font-weight="900" font-size="34" letter-spacing="1" fill="#F4F7EE">HOOD</text>
+  <text x="112" y="90" font-family="'Unbounded','Arial Black',sans-serif" font-weight="900" font-size="34" letter-spacing="1" fill="url(#lkLime)">CABALS</text>
+</svg>

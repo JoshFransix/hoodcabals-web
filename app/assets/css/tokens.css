@@ -1,0 +1,39 @@
+/* Hood Cabals / HCI — design tokens (single source of truth).
+   Palette = brand kit 2. Change a colour here and the whole site (and Tailwind) follows. */
+:root {
+  /* colour */
+  --bg: #050605;          /* page */
+  --panel: #0a0d0a;       /* cards */
+  --panel-2: #0e120d;     /* raised */
+  --lime: #b7ff00;        /* primary */
+  --lime-glow: #d4ff3a;   /* bright / hover */
+  --lime-dim: #7fb000;    /* gradient bottom */
+  --ink: #f1f4ed;         /* headline text */
+  --muted: #929a8b;       /* body / labels */
+  --line: rgba(183, 255, 0, 0.22);        /* hairline borders */
+  --line-strong: rgba(183, 255, 0, 0.55);
+  --line-soft: rgba(183, 255, 0, 0.1);
+  --up: #7cf59a;
+  --down: #ff5c5c;
+
+  /* type */
+  --font-display: 'Unbounded', 'Arial Black', sans-serif;  /* HOOD CABALS */
+  --font-head: 'Chakra Petch', sans-serif;                 /* section titles / labels */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;  /* numbers / terminal */
+
+  /* shape + motion */
+  --chamfer: 14px;
+  --chamfer-sm: 9px;
+  --glow: 0 0 24px rgba(183, 255, 0, 0.35);
+  --glow-strong: 0 0 40px rgba(212, 255, 58, 0.55);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);          /* "liquid" ease-out */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.5s;
+
+  --nav-h: 72px;
+}
+
+@media (max-width: 767px) {
+  :root { --chamfer: 10px; --nav-h: 64px; }
+}

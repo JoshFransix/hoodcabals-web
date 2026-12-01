@@ -1,0 +1,75 @@
+import tailwindcss from '@tailwindcss/vite'
+
+const siteUrl = 'https://hoodcabals.art'
+
+export default defineNuxtConfig({
+  compatibilityDate: '2026-11-25',
+  devtools: { enabled: true },
+
+  modules: ['@nuxtjs/google-fonts'],
+
+  css: ['~/assets/css/main.css'],
+
+  // components/ui/HcButton.vue → <HcButton> (folders are for organisation only)
+  components: [{ path: '~/components', pathPrefix: false }],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+
+  googleFonts: {
+    families: {
+      Unbounded: [900],
+      'Chakra+Petch': { wght: [600, 700], ital: [600, 700] },
+      Inter: [400, 500, 600],
+      'JetBrains+Mono': [400, 500, 700],
+    },
+    display: 'swap',
+    download: true, // self-host: no third-party request, faster first paint
+    inject: true,
+  },
+
+  runtimeConfig: {
+    // server-only (never shipped to the browser). Set NUXT_OPENSEA_API_KEY in Vercel.
+    openseaApiKey: '',
+    public: {
+      siteUrl,
+    },
+  },
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+      title: 'HOOD CABALS — An intelligence network for the people',
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'description', content: 'Hood Cabal Intelligence (HCI): an NFT collection on Robinhood Chain and a Telegram network. Observe. Contribute. Ascend.' },
+        { name: 'theme-color', content: '#050605' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'HOOD CABALS' },
+        { property: 'og:title', content: 'HOOD CABALS — An intelligence network for the people' },
+        { property: 'og:description', content: 'Earn XP. Build your reputation. Unlock exclusive rewards and become a legend in the Cabal.' },
+        { property: 'og:url', content: siteUrl },
+        { property: 'og:image', content: `${siteUrl}/og.jpg` },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:site', content: '@Hoodcabals' },
+        { name: 'twitter:image', content: `${siteUrl}/og.jpg` },
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/brand/favicon.svg' },
+        { rel: 'canonical', href: siteUrl },
+        { rel: 'preload', as: 'image', href: '/assets/hero/hero-1672.webp', media: '(min-width: 768px)', fetchpriority: 'high' },
+        { rel: 'preload', as: 'image', href: '/assets/hero/hero-960.webp', media: '(max-width: 767px)', fetchpriority: 'high' },
+      ],
+      script: [
+        // Mark JS + reduced-motion on <html> before paint so intro states don't flash.
+        // Fallback reveals intro content if hydration ever fails.
+        {
+          innerHTML:
+            "(function(d){var h=d.documentElement;h.classList.add('js');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('reduced-motion');setTimeout(function(){h.classList.add('intro-fallback')},3500)})(document)",
+          tagPosition: 'head',
+        },
+      ],
+    },
+  },
+})
