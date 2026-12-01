@@ -90,12 +90,14 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
       </div>
     </nav>
 
-    <!-- mobile / tablet menu -->
+    <!-- mobile / tablet menu. Teleported to <body>: inside the header, the header's backdrop-filter
+         makes `position: fixed` relative to the 72px header, so the panel collapsed to zero height. -->
+    <Teleport to="body">
     <Transition name="menu">
       <div
         v-if="open"
         id="mobile-menu"
-        class="fixed inset-x-0 bottom-0 top-[var(--nav-h)] overflow-y-auto border-t border-line bg-bg/95 backdrop-blur-xl xl:hidden"
+        class="fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-40 overflow-y-auto border-t border-line bg-bg/95 backdrop-blur-xl xl:hidden"
         data-lenis-prevent
       >
         <ul class="hc-container flex flex-col py-6">
@@ -124,6 +126,7 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
         </div>
       </div>
     </Transition>
+    </Teleport>
   </header>
 </template>
 
