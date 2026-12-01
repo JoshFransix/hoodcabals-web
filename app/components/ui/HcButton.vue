@@ -34,6 +34,8 @@ const attrs = computed(() => {
 </template>
 
 <style scoped>
+/* in the components layer so Tailwind utilities (hidden, w-full…) can override */
+@layer components {
 .hc-btn {
   position: relative;
   display: inline-flex;
@@ -72,11 +74,10 @@ const attrs = computed(() => {
 }
 .hc-btn--ghost .hc-btn__face {
   --frame-line: var(--line-strong);
-  --frame-fill: rgba(5, 6, 5, 0.55);
+  --frame-fill: #070907; /* must be opaque: the frame's line colour sits behind it */
   --frame-c: var(--chamfer-sm);
   color: var(--ink);
 }
-.hc-btn--ghost .hc-btn__face::before { transition: background 0.45s var(--ease); }
 
 .hc-btn__arrow { width: 1.05em; height: 1.05em; transition: transform 0.45s var(--ease); }
 
@@ -84,8 +85,9 @@ const attrs = computed(() => {
   .hc-btn:hover { transform: translateY(-1px) skewX(-6deg); }
   .hc-btn--primary:hover::before { opacity: 0.55; }
   .hc-btn--ghost:hover::before { opacity: 0.18; }
-  .hc-btn--ghost:hover .hc-btn__face { --frame-line: var(--lime); }
+  .hc-btn--ghost:hover .hc-btn__face { --frame-line: var(--lime); --frame-fill: #0f1608; }
   .hc-btn:hover .hc-btn__arrow { transform: translateX(4px); }
 }
 .hc-btn:active { transform: translateY(1px) skewX(-6deg) scale(0.98); }
+}
 </style>

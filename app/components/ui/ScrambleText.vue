@@ -32,8 +32,10 @@ function run() {
   raf = requestAnimationFrame(tick)
 }
 
+defineExpose({ run })
+
 onMounted(() => {
-  host = root.value?.closest('a, button, [data-scramble-host]') ?? root.value
+  host =root.value?.closest('a, button, [data-scramble-host]') ?? root.value
   host?.addEventListener('mouseenter', run)
   host?.addEventListener('focus', run)
 })

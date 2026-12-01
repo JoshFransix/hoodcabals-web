@@ -194,7 +194,7 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
 .icon-btn {
   --frame-c: 7px;
   --frame-line: var(--line-strong);
-  --frame-fill: rgba(5, 6, 5, 0.6);
+  --frame-fill: #070907; /* opaque: frame line colour sits behind it */
   place-items: center;
   width: 40px;
   height: 40px;
