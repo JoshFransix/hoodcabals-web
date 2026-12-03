@@ -74,6 +74,9 @@
     clip-path: polygon(calc(var(--frame-c) - 0.4px) 0, 100% 0, 100% calc(100% - var(--frame-c) + 0.4px), calc(100% - var(--frame-c) + 0.4px) 100%, 0 100%, 0 calc(var(--frame-c) - 0.4px));
   }
 
+  /* MaskIcon default size — a component-layer rule, so any size-* utility passed in overrides it */
+  .mask-icon { width: 1.15em; height: 1.15em; }
+
   /* inset block inside a panel (stat tiles, list rows) */
   .hc-sub {
     background: rgba(5, 6, 5, 0.55);

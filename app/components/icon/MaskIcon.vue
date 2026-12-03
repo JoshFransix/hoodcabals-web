@@ -6,7 +6,7 @@ defineProps<{ src: string }>()
 <template>
   <span
     aria-hidden="true"
-    class="inline-block size-[1.15em] shrink-0 bg-current"
+    class="mask-icon inline-block shrink-0 bg-current"
     :style="{
       maskImage: `url(${src})`,
       WebkitMaskImage: `url(${src})`,

@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev",
+    "dev": "node scripts/dev-port-guard.mjs && nuxt dev --port 3100",
     "build": "nuxt build",
-    "preview": "nuxt preview",
+    "preview": "node scripts/dev-port-guard.mjs && nuxt preview --port 3100",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "images": "node scripts/optimize-images.mjs"

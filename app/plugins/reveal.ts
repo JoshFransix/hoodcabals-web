@@ -29,6 +29,7 @@ export default defineNuxtPlugin((nuxtApp) => {
             ease: 'expo.out',
             delay: value.delay ?? 0,
             stagger: value.children ? 0.08 : 0,
+            clearProps: 'transform', // hand transform back to CSS (hover lifts etc.)
             scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           },
         ),

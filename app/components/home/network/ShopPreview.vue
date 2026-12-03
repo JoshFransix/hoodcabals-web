@@ -11,8 +11,8 @@ import { previewShop } from '~/data/preview'
           <MaskIcon :src="item.icon" class="size-10 drop-shadow-[0_0_10px_rgba(183,255,0,0.5)] md:size-12" />
         </span>
         <p class="mt-2 font-head text-xs font-bold leading-tight text-ink md:text-sm">{{ item.name }}</p>
-        <p class="text-[0.65rem] text-muted">({{ item.sub }})</p>
-        <p class="mt-3 w-full border border-line px-1 py-1 font-mono text-[0.68rem] text-lime md:text-xs">{{ formatInt(item.cost) }} XP</p>
+        <p class="mt-1 text-[0.65rem] leading-snug text-muted">{{ item.sub }}</p>
+        <p class="mt-auto w-full pt-3 border border-line px-1 py-1 font-mono text-[0.68rem] text-lime md:text-xs">{{ formatInt(item.cost) }} XP</p>
       </li>
     </ul>
   </NetworkCard>

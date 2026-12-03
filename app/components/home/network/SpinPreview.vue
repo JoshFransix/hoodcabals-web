@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Decorative wheel you can actually spin (lands on a random segment). Sample prizes/odds.
 import type gsapType from 'gsap'
-import { previewPrizes, previewWheel } from '~/data/preview'
+import { previewPrizes, previewWheel, spinRules } from '~/data/preview'
 
 const SEG = 360 / previewWheel.length
 const R = 100
@@ -100,7 +100,7 @@ function spin() {
           </li>
         </ul>
         <p class="mt-4 border-t border-line-soft pt-3 text-[0.7rem] leading-relaxed text-muted">
-          1 free spin daily for holders. Extra spins cost XP.
+          {{ spinRules }}
         </p>
       </div>
     </div>
