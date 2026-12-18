@@ -35,6 +35,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // server-only (never shipped to the browser). Set NUXT_OPENSEA_API_KEY in Vercel.
     openseaApiKey: '',
+    // server-only: the bot's public base URL. Set NUXT_BOT_API_URL in Vercel.
+    botApiUrl: '',
     public: {
       siteUrl,
     },

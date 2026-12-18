@@ -36,6 +36,14 @@ const unit = computed(() => tabs.find((t) => t.key === active.value)!.unit)
         <span class="font-mono text-sm text-ink">{{ formatInt(row.value) }} <span class="text-[0.65rem] text-muted">{{ unit }}</span></span>
       </li>
     </ol>
+
+    <NuxtLink
+      to="/leaderboard"
+      class="group mt-auto inline-flex items-center gap-1.5 self-start pt-4 font-head text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-muted transition-colors hover:text-lime"
+    >
+      <ScrambleText text="Full leaderboard" />
+      <IconArrow class="size-3.5 transition-transform duration-500 ease-liquid group-hover:translate-x-1" />
+    </NuxtLink>
   </NetworkCard>
 </template>
 

@@ -24,10 +24,10 @@ export interface NavLink {
 // Flip `soon` to false (or delete it) as each page ships.
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', to: '/', icon: 'home' },
-  { label: 'Dossier', to: '/dossier', icon: 'dossier', soon: true },
+  { label: 'Dossier', to: '/dossier', icon: 'dossier' },
   { label: 'Missions', to: '/missions', icon: 'missions', soon: true },
   { label: 'HCI', to: '/hci', icon: 'intel', soon: true },
   { label: 'Spin', to: '/spin', icon: 'spin', soon: true },
-  { label: 'Leaderboard', to: '/leaderboard', icon: 'leaderboard', soon: true },
+  { label: 'Leaderboard', to: '/leaderboard', icon: 'leaderboard' },
   { label: 'Shop', to: '/shop', icon: 'shop', soon: true },
 ]

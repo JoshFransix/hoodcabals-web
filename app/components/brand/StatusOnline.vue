@@ -1,12 +1,12 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ label?: string }>(), { label: 'HCI: ONLINE' })
+withDefaults(defineProps<{ label?: string; offline?: boolean }>(), { label: 'HCI: ONLINE', offline: false })
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.18em] text-lime">
+  <span class="inline-flex items-center gap-2 font-mono text-[0.7rem] tracking-[0.18em]" :class="offline ? 'text-muted' : 'text-lime'">
     <span class="relative inline-flex size-2" aria-hidden="true">
-      <span class="status-ping absolute inset-0 rounded-full bg-lime" />
-      <span class="relative size-2 rounded-full bg-lime shadow-[0_0_10px_var(--lime)]" />
+      <span v-if="!offline" class="status-ping absolute inset-0 rounded-full bg-lime" />
+      <span class="relative size-2 rounded-full" :class="offline ? 'bg-muted/60' : 'bg-lime shadow-[0_0_10px_var(--lime)]'" />
     </span>
     {{ label }}
   </span>

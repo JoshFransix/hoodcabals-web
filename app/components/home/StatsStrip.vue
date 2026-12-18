@@ -49,7 +49,7 @@ watch(
         <h2 id="stats-title" class="sr-only">Hood Cabals collection stats</h2>
 
         <div class="flex items-center justify-between gap-4 border-b border-line-soft px-5 py-3 md:px-8">
-          <StatusOnline :label="failed ? 'FEED OFFLINE' : 'LIVE · OPENSEA'" :class="{ '!text-muted': failed }" />
+          <StatusOnline :label="failed ? 'FEED OFFLINE' : 'LIVE · OPENSEA'" :offline="failed" />
           <a
             :href="data?.openseaUrl ?? LINKS.opensea"
             target="_blank"
