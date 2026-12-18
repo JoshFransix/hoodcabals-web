@@ -1,4 +1,8 @@
-// One member's dossier, proxied from the bot. Accepts a username (with or without @) or a numeric Telegram id.
+// One member's public dossier, proxied from the bot by Telegram username (with or without @).
+
+type BotDossier = PublicDossier & { telegramId?: number; nftCount?: number; alphaTickets?: number; boost?: boolean }
+
+const cleanName = (raw: string | undefined) => decodeURIComponent(raw ?? '').trim().replace(/^@/, '')
 
 export default defineCachedEventHandler(
   async (event): Promise<PublicDossier> => {
@@ -7,18 +11,14 @@ export default defineCachedEventHandler(
       throw createError({ statusCode: 503, statusMessage: 'Dossiers are not configured' })
     }
 
-    const raw = decodeURIComponent(getRouterParam(event, 'name') ?? '').trim().replace(/^@/, '')
-    const isId = /^\d{5,15}$/.test(raw)
-    if (!isId && !/^[A-Za-z0-9_]{3,32}$/.test(raw)) {
+    const name = cleanName(getRouterParam(event, 'name'))
+    if (!/^[A-Za-z0-9_]{3,32}$/.test(name)) {
       throw createError({ statusCode: 400, statusMessage: 'Enter a Telegram username' })
     }
 
-    const base = botApiUrl.replace(/\/+$/, '')
-    const url = isId ? `${base}/api/public/dossier/${raw}` : `${base}/api/public/dossier/by-username/${raw.toLowerCase()}`
-
-    let res: PublicDossier & { telegramId?: number }
+    let res: BotDossier
     try {
-      res = await $fetch(url, { timeout: 8000 })
+      res = await $fetch(`${botApiUrl.replace(/\/+$/, '')}/api/public/dossier/by-username/${name.toLowerCase()}`, { timeout: 8000 })
     } catch (err) {
       const status = (err as { statusCode?: number }).statusCode
       if (status === 404 || status === 400) throw createError({ statusCode: 404, statusMessage: 'No dossier for that member' })
@@ -27,13 +27,13 @@ export default defineCachedEventHandler(
     }
 
     setResponseHeader(event, 'cache-control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=300')
-    const { telegramId: _id, ...dossier } = res
+    const { telegramId: _id, nftCount: _n, alphaTickets: _t, boost: _b, ...dossier } = res
     return dossier
   },
   {
     name: 'bot-dossier',
     maxAge: 60,
     swr: true,
-    getKey: (event) => decodeURIComponent(getRouterParam(event, 'name') ?? '').trim().replace(/^@/, '').toLowerCase(),
+    getKey: (event) => cleanName(getRouterParam(event, 'name')).toLowerCase(),
   },
 )

@@ -4,6 +4,8 @@ const route = useRoute()
 const scrolled = ref(false)
 const open = ref(false)
 const { lock, unlock } = useScrollLock()
+const { me } = useAccount()
+const account = computed(() => (me.value ? (me.value.username ? `@${me.value.username}` : 'Your file') : 'Sign in'))
 
 let ticking = false
 function onScroll() {
@@ -67,6 +69,7 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
       </ul>
 
       <div class="flex items-center gap-2.5">
+        <HcButton to="/me" :label="account" variant="ghost" size="sm" :arrow="false" class="hidden max-w-[12rem] sm:inline-flex" />
         <HcButton :href="LINKS.telegram" label="Join the Cabal" size="sm" class="hidden md:inline-flex" />
         <a
           :href="LINKS.telegram"
@@ -115,6 +118,7 @@ const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.s
           </li>
         </ul>
         <div class="hc-container flex flex-col gap-3 pb-10">
+          <HcButton to="/me" :label="account" variant="ghost" size="lg" :arrow="false" class="w-full" />
           <HcButton :href="LINKS.telegram" label="Join the Cabal" size="lg" class="w-full" />
           <div class="flex items-center justify-between pt-2">
             <StatusOnline />

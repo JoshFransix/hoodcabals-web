@@ -1,11 +1,9 @@
-// Shape returned by /api/dossier/:name. Mirrors the bot's public dossier minus the Telegram id.
+// What anyone can see at /api/dossier/:name. Holdings and inventory are left out.
 export interface PublicDossier {
   username: string | null
   rank: { id: string; name: string; min: number }
   title: string | null
   badges: string[]
-  boost: boolean
-  alphaTickets: number
   xp: number
   next: { name: string; remaining: number } | null
   /** 0..1 through the current rank */
@@ -18,5 +16,30 @@ export interface PublicDossier {
   /** percent, null until the member has a reviewed submission */
   reliability: number | null
   tier: string | null
+}
+
+// The owner's own file, only ever sent to the signed-in member.
+export interface PrivateDossier extends PublicDossier {
+  boost: boolean
+  alphaTickets: number
   nftCount: number
+}
+
+export interface Me {
+  username: string | null
+  /** shortened, e.g. 0x1234...abcd */
+  wallet: string | null
+  dossier: PrivateDossier
+  botUsername: string
+}
+
+export interface WalletChallenge {
+  nonce: string
+  message: string
+}
+
+export interface WalletLinked {
+  tier: string | null
+  nftCount: number
+  wallet: string | null
 }

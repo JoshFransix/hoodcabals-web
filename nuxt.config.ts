@@ -48,6 +48,8 @@ export default defineNuxtConfig({
     botApiUrl: '',
     public: {
       siteUrl,
+      // The Login Widget only works on the domain set for this bot with BotFather's /setdomain
+      telegramBot: 'HoodCabalsBot',
     },
   },
 
