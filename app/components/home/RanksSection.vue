@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { EARN_EVERYONE, EARN_HOLDERS, STREAK_LADDER, type EarnRow } from '~/data/ranks'
+import type { EarnRow } from '~/data/ranks'
 
-const groups: { title: string; tag: string; rows: EarnRow[] }[] = [
-  { title: 'Members', tag: 'Holder or access code', rows: EARN_EVERYONE },
-  { title: 'Holders', tag: 'Linked wallet', rows: EARN_HOLDERS },
-]
+const rules = useCabalRules()
+
+const groups = computed<{ title: string; tag: string; rows: EarnRow[] }[]>(() => [
+  { title: 'Members', tag: 'Holder or access code', rows: rules.value.earnEveryone },
+  { title: 'Holders', tag: 'Linked wallet', rows: rules.value.earnHolders },
+])
 </script>
 
 <template>
@@ -52,9 +54,9 @@ const groups: { title: string; tag: string; rows: EarnRow[] }[] = [
             <p class="text-[0.8rem] text-muted">Keep holding, keep earning. The 7-day step also pays +10 rep.</p>
           </div>
           <ol class="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
-            <li v-for="([days, xp], i) in STREAK_LADDER" :key="days" class="streak border border-line-soft px-2 py-3 text-center" :style="{ '--lvl': (i + 1) / STREAK_LADDER.length }">
-              <p class="font-mono text-[0.65rem] uppercase tracking-[0.15em] text-muted">{{ days }} days</p>
-              <p class="mt-1 font-mono text-base text-lime">+{{ formatInt(xp) }}</p>
+            <li v-for="(step, i) in rules.streakLadder" :key="step.days" class="streak border border-line-soft px-2 py-3 text-center" :style="{ '--lvl': (i + 1) / rules.streakLadder.length }">
+              <p class="font-mono text-[0.65rem] uppercase tracking-[0.15em] text-muted">{{ step.days }} days</p>
+              <p class="mt-1 font-mono text-base text-lime">+{{ formatInt(step.xp) }}</p>
             </li>
           </ol>
         </div>

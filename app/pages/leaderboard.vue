@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RANKS, rankIndex } from '~/data/ranks'
+const rules = useCabalRules()
 
 useSeoMeta({
   title: 'Leaderboard · HOOD CABALS',
@@ -15,7 +15,7 @@ const rows = computed(() =>
   (data.value?.rows ?? []).map((r, i) => ({
     ...r,
     pos: i + 1,
-    rank: RANKS[rankIndex(r.xp)]!,
+    rank: rules.value.ranks[rules.value.rankIndex(r.xp)]!,
     file: r.name.startsWith('@') ? `/dossier/${r.name.slice(1)}` : null,
   })),
 )

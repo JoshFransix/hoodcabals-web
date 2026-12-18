@@ -1,12 +1,15 @@
 // Top members by XP, proxied from the bot's public API (runtimeConfig.botApiUrl, set via NUXT_BOT_API_URL).
-// Telegram ids stay on the server: members without a username show as "Agent" plus the last 4 digits.
+// The bot labels members without a username itself; telegramId is only read from older bot builds.
 
 interface BotRow {
-  telegramId: number
+  name?: string
+  telegramId?: number
   username: string | null
   xp: number
   reputation: number
 }
+
+const label = (r: BotRow) => r.name ?? (r.username ? `@${r.username}` : `Agent ${String(r.telegramId ?? '').slice(-4) || '0000'}`)
 
 export default defineCachedEventHandler(
   async (event): Promise<Leaderboard> => {
@@ -26,11 +29,7 @@ export default defineCachedEventHandler(
     setResponseHeader(event, 'cache-control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=300')
 
     return {
-      rows: res.leaderboard.map((r) => ({
-        name: r.username ? `@${r.username}` : `Agent ${String(r.telegramId).slice(-4)}`,
-        xp: r.xp,
-        reputation: r.reputation,
-      })),
+      rows: res.leaderboard.map((r) => ({ name: label(r), xp: r.xp, reputation: r.reputation })),
       updatedAt: new Date().toISOString(),
     }
   },

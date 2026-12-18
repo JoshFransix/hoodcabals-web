@@ -1,7 +1,9 @@
 <script setup lang="ts">
 // Decorative wheel you can actually spin (lands on a random segment). Sample prizes/odds.
 import type gsapType from 'gsap'
-import { previewPrizes, previewWheel, spinRules } from '~/data/preview'
+import { previewWheel } from '~/data/preview'
+
+const rules = useCabalRules()
 
 const SEG = 360 / previewWheel.length
 const R = 100
@@ -94,13 +96,13 @@ function spin() {
       <div class="hc-sub p-4">
         <p class="hc-label !text-[0.6rem] text-lime">Potential prizes</p>
         <ul class="mt-3 space-y-1.5">
-          <li v-for="p in previewPrizes" :key="p.prize" class="flex justify-between gap-3 text-xs">
-            <span class="text-ink">{{ p.prize }}</span>
+          <li v-for="p in rules.spinPrizes" :key="p.label" class="flex justify-between gap-3 text-xs">
+            <span class="text-ink">{{ p.label }}</span>
             <span class="font-mono text-muted">{{ p.odds }}%</span>
           </li>
         </ul>
         <p class="mt-4 border-t border-line-soft pt-3 text-[0.7rem] leading-relaxed text-muted">
-          {{ spinRules }}
+          {{ rules.spinRules }}
         </p>
       </div>
     </div>

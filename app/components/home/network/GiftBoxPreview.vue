@@ -1,17 +1,20 @@
 <script setup lang="ts">
 // Sample gift box. "Open" rolls the bot's real mystery weights, once, like the bot.
 import type gsapType from 'gsap'
-import { giftMystery, previewGiftBox as g } from '~/data/preview'
+import { previewGiftBox as g } from '~/data/preview'
+
+const rules = useCabalRules()
+const giftMystery = computed(() => rules.value.giftMystery)
 
 const box = ref<HTMLElement>()
 const result = ref<string | null>(null)
 const opening = ref(false)
 
 function roll() {
-  const total = giftMystery.reduce((s, m) => s + m.weight, 0)
+  const total = giftMystery.value.reduce((s, m) => s + m.weight, 0)
   let n = Math.random() * total
-  for (const m of giftMystery) if ((n -= m.weight) < 0) return m.label
-  return giftMystery[0]!.label
+  for (const m of giftMystery.value) if ((n -= m.weight) < 0) return m.label
+  return giftMystery.value[0]!.label
 }
 
 function open() {

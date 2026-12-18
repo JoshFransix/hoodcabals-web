@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { previewMissions, type MissionKind } from '~/data/preview'
+import type { MissionKind } from '~/data/rules'
+
+const rules = useCabalRules()
 
 const tabs: { key: MissionKind | 'all'; label: string }[] = [
   { key: 'all', label: 'All' },
@@ -8,7 +10,7 @@ const tabs: { key: MissionKind | 'all'; label: string }[] = [
   { key: 'holder', label: 'Holder streaks' },
 ]
 const active = ref<MissionKind | 'all'>('all')
-const list = computed(() => previewMissions.filter((m) => active.value === 'all' || m.kind === active.value))
+const list = computed(() => rules.value.missions.filter((m) => active.value === 'all' || m.kind === active.value))
 </script>
 
 <template>

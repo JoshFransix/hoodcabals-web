@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { RANKS } from '~/data/ranks'
-import { TIERS } from '~/data/tiers'
+import { DEFAULT_RANK_LOOK, RANK_LOOK } from '~/data/ranks'
+
+const rules = useCabalRules()
 
 const route = useRoute()
 const name = computed(() => {
@@ -29,8 +30,8 @@ const problem = computed(() => {
 })
 
 const d = computed(() => (name.value && !error.value ? data.value : null))
-const rankIcon = computed(() => RANKS.find((r) => r.id === d.value?.rank.id)?.icon ?? '/brand/rank-outsider.svg')
-const tier = computed(() => TIERS.find((t) => t.id === d.value?.tier) ?? null)
+const rankIcon = computed(() => (RANK_LOOK[d.value?.rank.id ?? ''] ?? DEFAULT_RANK_LOOK).icon)
+const tier = computed(() => rules.value.tiers.find((t) => t.id === d.value?.tier) ?? null)
 const handle = computed(() => (d.value?.username ? `@${d.value.username}` : `@${name.value}`))
 
 const stats = computed(() => {

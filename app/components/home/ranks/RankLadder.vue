@@ -1,19 +1,20 @@
 <script setup lang="ts">
 // Five ranks on a line, plus an XP slider: drag it and the ladder lights up to that rank,
 // with the progress line filling through each band (same thresholds as the bot).
-import { RANKS, rankIndex } from '~/data/ranks'
+const rules = useCabalRules()
+const RANKS = computed(() => rules.value.ranks)
 
 const MAX = 50000
 const xp = ref(8420)
-const idx = computed(() => rankIndex(xp.value))
-const current = computed(() => RANKS[idx.value]!)
-const next = computed(() => RANKS[idx.value + 1])
+const idx = computed(() => rules.value.rankIndex(xp.value))
+const current = computed(() => RANKS.value[idx.value]!)
+const next = computed(() => RANKS.value[idx.value + 1])
 
 // 0..1 along the line: nodes sit at i/4, filling through each band
 const along = computed(() => {
   if (!next.value) return 1
   const band = (xp.value - current.value.min) / (next.value.min - current.value.min)
-  return Math.min(1, (idx.value + band) / (RANKS.length - 1))
+  return Math.min(1, (idx.value + band) / (RANKS.value.length - 1))
 })
 const bandProgress = computed(() => (next.value ? (xp.value - current.value.min) / (next.value.min - current.value.min) : 1))
 </script>

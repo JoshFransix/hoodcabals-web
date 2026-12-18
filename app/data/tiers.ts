@@ -1,16 +1,19 @@
-// NFT tiers — mirrors hood-cabals-bot src/tiers.ts. Real data, not a preview.
+// NFT tier presentation. Thresholds and access-code quotas come from the bot (useCabalRules).
 // Rooms are cumulative: a tier unlocks its own room and every room below it.
 
 export type RoomId = 'hood' | 'cabal' | 'inner'
 
-export interface Tier {
-  id: 'hood' | 'cabal' | 'inner' | 'cult'
-  name: string
-  min: number
+export interface TierLook {
   badge: string
   rooms: RoomId[]
   perks: string[]
   tag?: string
+}
+
+export interface Tier extends TierLook {
+  id: string
+  name: string
+  min: number
 }
 
 export const ROOMS: { id: RoomId; name: string; short: string }[] = [
@@ -19,41 +22,18 @@ export const ROOMS: { id: RoomId; name: string; short: string }[] = [
   { id: 'inner', name: 'Inner Circle', short: 'Inner' },
 ]
 
-export const TIERS: Tier[] = [
-  {
-    id: 'hood',
-    name: 'Hood',
-    min: 1,
-    badge: '/brand/tier-hood.svg',
-    rooms: ['hood'],
-    perks: ['Entry to the Hood room', '10 access codes a month to share'],
-  },
-  {
-    id: 'cabal',
-    name: 'Cabal',
-    min: 5,
-    badge: '/brand/tier-cabal.svg',
-    rooms: ['hood', 'cabal'],
-    perks: ['Hood + Cabal rooms', '15 access codes a month'],
-  },
-  {
-    id: 'inner',
-    name: 'Inner Circle',
-    min: 10,
+export const TIER_LOOK: Record<string, TierLook> = {
+  hood: { badge: '/brand/tier-hood.svg', rooms: ['hood'], perks: ['Entry to the Hood room'] },
+  cabal: { badge: '/brand/tier-cabal.svg', rooms: ['hood', 'cabal'], perks: ['Hood + Cabal rooms'] },
+  inner: {
     badge: '/brand/tier-inner.svg',
     rooms: ['hood', 'cabal', 'inner'],
-    perks: ['Every room', 'Live call alerts in the room', 'Call DMs & auto-buy', '20 access codes a month'],
+    perks: ['Every room', 'Live call alerts in the room', 'Call DMs & auto-buy'],
   },
-  {
-    id: 'cult',
-    name: 'Cult',
-    min: 20,
-    badge: '/brand/tier-cult.svg',
-    rooms: ['hood', 'cabal', 'inner'],
-    perks: ['Everything in Inner Circle', 'The CULT tag', '25 access codes a month'],
-    tag: 'CULT',
-  },
-]
+  cult: { badge: '/brand/tier-cult.svg', rooms: ['hood', 'cabal', 'inner'], perks: ['Everything in Inner Circle', 'The CULT tag'], tag: 'CULT' },
+}
+
+export const DEFAULT_TIER_LOOK: TierLook = { badge: '/brand/tier-hood.svg', rooms: ['hood'], perks: [] }
 
 /** Every holder, any tier. */
 export const HOLDER_PERKS = [

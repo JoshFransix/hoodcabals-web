@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { HOLDER_PERKS, TIERS } from '~/data/tiers'
+import { HOLDER_PERKS } from '~/data/tiers'
+
+const rules = useCabalRules()
 
 // shares the cached /api/collection request with the stats strip
 const { data } = useFetch<CollectionStats>('/api/collection', { server: false, lazy: true })
@@ -19,7 +21,7 @@ const floor = computed(() => {
       </SectionHeading>
 
       <div v-reveal="{ children: true }" class="grid gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
-        <TierCard v-for="(tier, i) in TIERS" :key="tier.id" :tier="tier" :index="i" />
+        <TierCard v-for="(tier, i) in rules.tiers" :key="tier.id" :tier="tier" :index="i" />
       </div>
 
       <!-- every holder -->
