@@ -6,6 +6,11 @@ export const LINKS = {
   opensea: 'https://opensea.io/collection/robinhood-cabals',
 } as const
 
+export const COLLECTION = {
+  contract: '0x32303e62bb2f0ab0db2ca36d4a93307dd23bbd3a',
+  chain: 'Robinhood Chain',
+} as const
+
 export type NavIconName = 'home' | 'dossier' | 'missions' | 'intel' | 'spin' | 'leaderboard' | 'shop'
 
 export interface NavLink {

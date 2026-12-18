@@ -1,5 +1,5 @@
 // SAMPLE DATA for the landing-page previews. Users and their numbers are made up.
-// Rules, XP amounts, odds and prices mirror the bot (hood-cabals-bot @ 051de9f:
+// Rules, XP amounts, odds and prices mirror the bot (hood-cabals-bot @ 6919212:
 // src/xp/service.ts, missions.ts, spin.ts, raffles.ts, giftbox.ts) — keep them in sync.
 // The real Dossier / Leaderboard pages will read the bot's /api/public endpoints instead.
 
@@ -77,7 +77,7 @@ export const previewLeaderboard = {
 export const previewShop = [
   { name: 'Dossier badge', sub: 'Permanent CLASSIFIED badge', cost: 2000, icon: '/assets/icons/shield.svg' },
   { name: 'Custom role', sub: 'Your own dossier title', cost: 5000, icon: '/assets/icons/crown.svg' },
-  { name: 'Mystery crate', sub: '1K–10K XP, badge or boost', cost: 10000, icon: '/assets/icons/hci.svg' },
+  { name: 'Mystery crate', sub: '1K to 10K XP, pure chance', cost: 10000, icon: '/assets/icons/hci.svg' },
 ]
 
 // Raffle: admin-posted off-chain prize, XP per ticket, weighted draw, one winner.
@@ -107,4 +107,15 @@ export const previewGiftBox = {
   claimLimit: 500,
   expires: '23h',
   holdersOnly: true,
+}
+
+// Soft staking pool: a fixed reward split daily by how many NFTs each staker holds (bot src/staking/service.ts).
+export const previewStakePool = {
+  collection: 'Hood Cabals',
+  reward: 'XP',
+  total: 60000,
+  days: 30,
+  daysLeft: 18,
+  stakers: 142,
+  heldByStakers: 610,
 }

@@ -6,6 +6,6 @@
     <main id="main">
       <slot />
     </main>
-    <!-- SiteFooter arrives with the CTA/footer step -->
+    <SiteFooter />
   </div>
 </template>

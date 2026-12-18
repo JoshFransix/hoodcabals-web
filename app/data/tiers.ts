@@ -26,7 +26,7 @@ export const TIERS: Tier[] = [
     min: 1,
     badge: '/brand/tier-hood.svg',
     rooms: ['hood'],
-    perks: ['Entry to the Hood room'],
+    perks: ['Entry to the Hood room', '10 access codes a month to share'],
   },
   {
     id: 'cabal',
@@ -34,7 +34,7 @@ export const TIERS: Tier[] = [
     min: 5,
     badge: '/brand/tier-cabal.svg',
     rooms: ['hood', 'cabal'],
-    perks: ['Hood + Cabal rooms'],
+    perks: ['Hood + Cabal rooms', '15 access codes a month'],
   },
   {
     id: 'inner',
@@ -42,7 +42,7 @@ export const TIERS: Tier[] = [
     min: 10,
     badge: '/brand/tier-inner.svg',
     rooms: ['hood', 'cabal', 'inner'],
-    perks: ['Every room', 'Live call alerts in the room', 'Call DMs & auto-buy'],
+    perks: ['Every room', 'Live call alerts in the room', 'Call DMs & auto-buy', '20 access codes a month'],
   },
   {
     id: 'cult',
@@ -50,7 +50,7 @@ export const TIERS: Tier[] = [
     min: 20,
     badge: '/brand/tier-cult.svg',
     rooms: ['hood', 'cabal', 'inner'],
-    perks: ['Everything in Inner Circle', 'The CULT tag'],
+    perks: ['Everything in Inner Circle', 'The CULT tag', '25 access codes a month'],
     tag: 'CULT',
   },
 ]

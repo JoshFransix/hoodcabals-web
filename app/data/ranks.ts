@@ -1,4 +1,4 @@
-// XP ranks + how XP is earned — mirrors hood-cabals-bot @ 051de9f
+// XP ranks + how XP is earned — mirrors hood-cabals-bot @ 6919212
 // (src/xp/ranks.ts, src/xp/service.ts, src/xp/missions.ts, src/referrals/service.ts, src/xp/spin.ts).
 // Real rules, not preview data. Keep in sync with the bot.
 
@@ -32,7 +32,7 @@ export interface EarnRow {
   rep?: string
 }
 
-/** Open to every member, holder or not. */
+/** Every member: holders, and anyone let in with an access code. */
 export const EARN_EVERYONE: EarnRow[] = [
   { what: 'Daily check-in', note: 'Once per UTC day. Holders earn 2× (50 XP).', xp: '+25' },
   { what: 'Share quality alpha', note: 'Reviewed by the team.', xp: '+100', rep: '+50' },

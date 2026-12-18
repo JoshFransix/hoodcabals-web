@@ -2,7 +2,7 @@
 import { EARN_EVERYONE, EARN_HOLDERS, STREAK_LADDER, type EarnRow } from '~/data/ranks'
 
 const groups: { title: string; tag: string; rows: EarnRow[] }[] = [
-  { title: 'Everyone', tag: 'Holder or not', rows: EARN_EVERYONE },
+  { title: 'Members', tag: 'Holder or access code', rows: EARN_EVERYONE },
   { title: 'Holders', tag: 'Linked wallet', rows: EARN_HOLDERS },
 ]
 </script>
@@ -11,8 +11,8 @@ const groups: { title: string; tag: string; rows: EarnRow[] }[] = [
   <section id="ranks" aria-labelledby="ranks-title" class="relative py-20 md:py-28">
     <div class="hc-container">
       <SectionHeading id="ranks-title" index="03" eyebrow="XP Ranks" title="Earn your" accent="name.">
-        Your tier is what you own. Your rank is what you've earned. Every member collects XP in the bot, holder or not,
-        and XP moves you up five ranks. Check yours any time with <code class="font-mono text-lime">/dossier</code> in the bot.
+        Your tier is what you own. Your rank is what you've earned. Every member collects XP in the bot, holders and
+        anyone let in with an access code, and XP moves you up five ranks. Check yours any time with <code class="font-mono text-lime">/dossier</code> in the bot.
       </SectionHeading>
 
       <RankLadder />
