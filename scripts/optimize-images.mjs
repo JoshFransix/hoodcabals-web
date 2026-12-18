@@ -5,8 +5,8 @@ import { mkdir } from 'node:fs/promises'
 
 const jobs = [
   // hero art: desktop + mobile widths
-  { src: 'design/hood-cabals-hero.png', out: 'public/assets/hero/hero-1672.webp', width: 1672, quality: 82 },
-  { src: 'design/hood-cabals-hero.png', out: 'public/assets/hero/hero-960.webp', width: 960, quality: 80 },
+  { src: 'design/hood-cabals-hero.png', out: 'public/assets/hero/hero-1672.webp', width: 1672, quality: 74 },
+  { src: 'design/hood-cabals-hero.png', out: 'public/assets/hero/hero-960.webp', width: 960, quality: 70 },
   // social share card (1200x630)
   { src: 'design/hood-cabals-hero.png', out: 'public/og.jpg', width: 1200, height: 630, jpeg: true },
 ]

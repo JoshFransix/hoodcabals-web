@@ -40,7 +40,6 @@ function open() {
       <button
         type="button"
         class="group mx-auto grid place-items-center"
-        :aria-label="result ? `Opened: ${result}` : 'Open the sample gift box'"
         :disabled="!!result || opening"
         @click="open"
       >

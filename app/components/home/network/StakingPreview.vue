@@ -21,7 +21,7 @@ const left = computed(() => p.total - perDay * (p.days - p.daysLeft))
         <span class="border border-line-soft px-2 py-0.5 text-muted">{{ p.stakers }} stakers</span>
       </div>
       <div class="mt-4">
-        <ProgressBar :value="left / p.total" />
+        <ProgressBar :value="left / p.total" label="Pool rewards left" />
         <p class="mt-1.5 font-mono text-[0.68rem] text-muted">{{ formatInt(left) }} {{ p.reward }} left · {{ formatInt(perDay) }} a day</p>
       </div>
     </div>

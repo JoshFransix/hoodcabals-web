@@ -40,7 +40,7 @@ onMounted(() => {
       const counter = { n: 0 }
       gsap
         .timeline({ defaults: { ease: 'expo.out' } })
-        .fromTo(artMouse.value!, { autoAlpha: 0, scale: 1.14 }, { autoAlpha: 1, scale: 1, duration: 2.4 }, 0)
+        .fromTo(artMouse.value!, { scale: 1.14 }, { scale: 1, duration: 2.4 }, 0)
         .fromTo(glowMouse.value!, { autoAlpha: 0 }, { autoAlpha: 1, duration: 2 }, 0.2)
         .fromTo(q('[data-a="status"]'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.35)
         .fromTo(q('[data-a="tagline"]'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0.5)
@@ -116,7 +116,7 @@ onBeforeUnmount(() => mm?.revert())
          background continues seamlessly underneath (no hard edge) -->
     <div class="hero-visual pointer-events-none absolute inset-0 -z-10">
     <div ref="artScroll" class="hero-art absolute">
-      <div ref="artMouse" data-intro class="absolute -inset-[4%]">
+      <div ref="artMouse" class="absolute -inset-[4%]">
         <picture>
           <source media="(max-width: 767px)" srcset="/assets/hero/hero-960.webp" width="960" height="540" />
           <img
@@ -125,7 +125,6 @@ onBeforeUnmount(() => mm?.revert())
             width="1672"
             height="941"
             fetchpriority="high"
-            decoding="async"
             class="size-full object-cover object-[63%_28%] md:object-[50%_28%]"
           />
         </picture>

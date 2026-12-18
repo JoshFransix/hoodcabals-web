@@ -32,6 +32,15 @@ export default defineNuxtConfig({
     inject: true,
   },
 
+  // Cached at Vercel's edge and refreshed in the background, so visitors never wait on a fresh server render.
+  // Plain cache headers, not isr/swr: in Nuxt 4.4 those make the renderer store the home payload under the
+  // key "/", which its storage rejects, and "/" answers 500.
+  routeRules: {
+    '/': { headers: { 'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400' } },
+    '/leaderboard': { headers: { 'cache-control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=600' } },
+    '/dossier/**': { headers: { 'cache-control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=600' } },
+  },
+
   runtimeConfig: {
     // server-only (never shipped to the browser). Set NUXT_OPENSEA_API_KEY in Vercel.
     openseaApiKey: '',

@@ -67,7 +67,7 @@ const socials = [
         <button
           type="button"
           class="mt-2 inline-flex items-center gap-2 border border-line-soft px-3 py-1.5 font-mono text-xs text-ink transition-colors hover:border-lime"
-          :aria-label="`Copy contract address ${COLLECTION.contract}`"
+          :title="`Copy ${COLLECTION.contract}`"
           @click="copyContract"
         >
           {{ short }}

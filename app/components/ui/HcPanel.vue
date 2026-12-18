@@ -66,13 +66,12 @@ onBeforeUnmount(() => {
   opacity: 0;
   transition: opacity 0.5s var(--ease);
   pointer-events: none;
-  will-change: transform;
 }
 @media (hover: hover) and (pointer: fine) {
   .hc-panel:hover .hc-panel__sweep {
     transform: translateX(110%);
     transition: transform 1.3s var(--ease);
   }
-  .hc-panel:hover .hc-panel__spot { opacity: 1; }
+  .hc-panel:hover .hc-panel__spot { opacity: 1; will-change: transform; }
 }
 </style>
