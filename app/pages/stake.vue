@@ -49,7 +49,8 @@ function untilText(ms: number) {
 const lockDays = computed(() => (s.info.value ? Math.round(s.info.value.lockPeriod / 86_400) : 7))
 const lockText = computed(() => {
   const secs = s.info.value?.lockPeriod ?? 7 * 86_400
-  return secs >= 86_400 ? `${lockDays.value} days` : `${Math.round(secs / 60)} minutes`
+  const [n, unit] = secs >= 86_400 ? [lockDays.value, "day"] : [Math.max(1, Math.round(secs / 60)), "minute"]
+  return `${n} ${unit}${n === 1 ? "" : "s"}`
 })
 const room = computed(() => (s.info.value ? Math.max(0, s.info.value.cap - s.info.value.totalStaked) : 0))
 const busy = computed(() => s.step.value !== 'idle')

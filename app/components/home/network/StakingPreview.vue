@@ -43,7 +43,7 @@ const left = computed(() => p.total - perDay * (p.days - p.daysLeft))
 
     <div class="mt-auto pt-4"><p class="border-t border-line-soft pt-3 text-[0.7rem] leading-relaxed text-muted">
       Your NFTs never leave your wallet. Hold them and the pool pays out daily, split by how many each staker holds.
-      Locked vault staking for partner projects is on the way.
+      Want more? <NuxtLink to="/stake" class="text-lime hover:underline">Lock them in the vault</NuxtLink> for daily XP and double pool weight.
     </p></div>
   </NetworkCard>
 </template>
