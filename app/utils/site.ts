@@ -11,7 +11,7 @@ export const COLLECTION = {
   chain: 'Robinhood Chain',
 } as const
 
-export type NavIconName = 'home' | 'dossier' | 'missions' | 'intel' | 'spin' | 'leaderboard' | 'shop'
+export type NavIconName = 'home' | 'dossier' | 'missions' | 'intel' | 'spin' | 'leaderboard' | 'shop' | 'stake'
 
 export interface NavLink {
   label: string
@@ -29,5 +29,6 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'HCI', to: '/hci', icon: 'intel', soon: true },
   { label: 'Spin', to: '/spin', icon: 'spin', soon: true },
   { label: 'Leaderboard', to: '/leaderboard', icon: 'leaderboard' },
+  { label: 'Stake', to: '/stake', icon: 'stake' },
   { label: 'Shop', to: '/shop', icon: 'shop', soon: true },
 ]

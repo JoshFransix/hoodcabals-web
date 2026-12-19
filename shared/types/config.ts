@@ -21,4 +21,6 @@ export interface CabalConfig {
   shop: { key: string; label: string; cost: number; desc: string }[]
   giftMystery: { label: string; weight: number }[]
   access: { grantDays: number }
+  /** Missing from bot builds before hard staking */
+  staking?: { contract: string | null; chainId: number; dailyXpPerNft: number; poolWeight: number }
 }

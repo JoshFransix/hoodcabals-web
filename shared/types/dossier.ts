@@ -21,6 +21,8 @@ export interface PublicDossier {
 // The owner's own file, only ever sent to the signed-in member.
 export interface PrivateDossier extends PublicDossier {
   boost: boolean
+  /** Of nftCount, how many are locked in the staking contract */
+  stakedCount?: number
   alphaTickets: number
   nftCount: number
 }
@@ -29,6 +31,7 @@ export interface Me {
   username: string | null
   /** shortened, e.g. 0x1234...abcd */
   wallet: string | null
+  walletAddress?: string | null
   dossier: PrivateDossier
   botUsername: string
 }

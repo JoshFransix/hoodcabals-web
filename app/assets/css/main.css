@@ -146,6 +146,8 @@
     .hc-btn:hover .hc-btn__arrow { transform: translateX(4px); }
   }
   .hc-btn:active { transform: translateY(1px) skewX(-6deg) scale(0.98); }
+  .hc-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .hc-btn:disabled::before { opacity: 0; }
 
   .hc-container {
     width: 100%;

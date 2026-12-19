@@ -66,4 +66,5 @@ export const CONFIG_FALLBACK: CabalConfig = {
     { label: '+2,500 XP', weight: 2 },
   ],
   access: { grantDays: 30 },
+  staking: { contract: null, chainId: 4663, dailyXpPerNft: 50, poolWeight: 2 },
 }

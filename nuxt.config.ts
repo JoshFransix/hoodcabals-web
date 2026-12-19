@@ -50,6 +50,9 @@ export default defineNuxtConfig({
       siteUrl,
       // The Login Widget only works on the domain set for this bot with BotFather's /setdomain
       telegramBot: 'HoodCabalsBot',
+      // Points the staking page at another deployment (the testnet run). Empty: use what the bot publishes.
+      stakingContract: '',
+      stakingChainId: 0,
     },
   },
 
