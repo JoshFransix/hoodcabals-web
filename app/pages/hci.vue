@@ -2,10 +2,16 @@
 const { data: hci, status: hciStatus } = useFetch<HciPublic>('/api/hci', { key: 'hci' })
 const { me, ready, signIn } = useAccount()
 
-const period = ref<CallerPeriod>('7d')
+const picked = ref<CallerPeriod | null>(null)
+const period = computed<CallerPeriod>({
+  get: () => picked.value ?? (['7d', '30d', 'all'] as const).find((p) => hci.value?.callers[p].length) ?? '7d',
+  set: (p) => (picked.value = p),
+})
 const PERIOD_LABEL: Record<CallerPeriod, string> = { '7d': '7 days', '30d': '30 days', all: 'All time' }
 
 const record = computed(() => hci.value?.record)
+const hasRecord = computed(() => !!record.value?.total)
+const hasCallers = computed(() => !!hci.value && Object.values(hci.value.callers).some((rows) => rows.length))
 const hitRate = computed(() => (record.value?.total ? Math.round((record.value.hits / record.value.total) * 100) : 0))
 const showAll = ref(false)
 const alerts = computed(() => (showAll.value ? record.value?.alerts : record.value?.alerts.slice(0, 12)) ?? [])
@@ -111,79 +117,84 @@ useSeoMeta({
 <template>
   <section aria-labelledby="hci-title" class="relative pb-20 pt-[calc(var(--nav-h)+3.5rem)] md:pb-28 md:pt-[calc(var(--nav-h)+5rem)]">
     <div class="hc-container">
-      <SectionHeading id="hci-title" eyebrow="Hood Cabal Intelligence" title="The" accent="receipts.">
+      <SectionHeading v-if="hasRecord" id="hci-title" eyebrow="Hood Cabal Intelligence" title="The" accent="receipts.">
         Every alert the bot has sent in the last {{ record?.days ?? 30 }} days and how it played out, misses included. Alerts
         show up here 24 hours late: holders get them live in their rooms.
+      </SectionHeading>
+      <SectionHeading v-else id="hci-title" eyebrow="Hood Cabal Intelligence" title="Know before" accent="you buy.">
+        The bot's intel, on the site. Holders can check any token, NFT collection or wallet and see what's trending, with a
+        plain Cabal Signal on every answer.
       </SectionHeading>
 
       <div v-if="hciStatus === 'pending' && !hci" class="grid gap-3 md:grid-cols-3" aria-label="Loading">
         <div v-for="i in 3" :key="i" class="hc-sub h-28 animate-pulse" />
       </div>
-      <HcPanel v-else-if="!record" :spotlight="false" class="p-8 text-center text-sm text-muted">The record is offline right now. Try again shortly.</HcPanel>
+      <template v-else-if="record">
+        <template v-if="hasRecord">
+          <ul v-reveal class="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <li class="hc-sub p-4">
+              <p class="text-[0.65rem] uppercase tracking-wider text-muted">Alerts</p>
+              <p class="mt-1.5 font-head text-3xl font-bold text-ink">{{ formatInt(record.total) }}</p>
+              <p class="mt-1 text-[0.7rem] text-muted">last {{ record.days }} days</p>
+            </li>
+            <li class="hc-sub p-4">
+              <p class="text-[0.65rem] uppercase tracking-wider text-muted">Hit 2x+</p>
+              <p class="mt-1.5 font-head text-3xl font-bold text-lime">{{ formatInt(record.hits) }}</p>
+              <p class="mt-1 text-[0.7rem] text-muted">at any check within 24h</p>
+            </li>
+            <li class="hc-sub p-4">
+              <p class="text-[0.65rem] uppercase tracking-wider text-muted">Hit rate</p>
+              <p class="mt-1.5 font-head text-3xl font-bold text-ink">{{ hitRate }}%</p>
+              <p class="mt-1 text-[0.7rem] text-muted">of every alert sent</p>
+            </li>
+            <li class="hc-sub p-4">
+              <p class="text-[0.65rem] uppercase tracking-wider text-muted">Median peak</p>
+              <p class="mt-1.5 font-head text-3xl font-bold text-ink">{{ formatMultiple(record.medianPeak) }}</p>
+              <p class="mt-1 text-[0.7rem] text-muted">the typical alert, not the best</p>
+            </li>
+          </ul>
 
-      <template v-else>
-        <ul v-reveal class="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <li class="hc-sub p-4">
-            <p class="text-[0.65rem] uppercase tracking-wider text-muted">Alerts</p>
-            <p class="mt-1.5 font-head text-3xl font-bold text-ink">{{ formatInt(record.total) }}</p>
-            <p class="mt-1 text-[0.7rem] text-muted">last {{ record.days }} days</p>
-          </li>
-          <li class="hc-sub p-4">
-            <p class="text-[0.65rem] uppercase tracking-wider text-muted">Hit 2x+</p>
-            <p class="mt-1.5 font-head text-3xl font-bold text-lime">{{ formatInt(record.hits) }}</p>
-            <p class="mt-1 text-[0.7rem] text-muted">at any check within 24h</p>
-          </li>
-          <li class="hc-sub p-4">
-            <p class="text-[0.65rem] uppercase tracking-wider text-muted">Hit rate</p>
-            <p class="mt-1.5 font-head text-3xl font-bold text-ink">{{ hitRate }}%</p>
-            <p class="mt-1 text-[0.7rem] text-muted">of every alert sent</p>
-          </li>
-          <li class="hc-sub p-4">
-            <p class="text-[0.65rem] uppercase tracking-wider text-muted">Median peak</p>
-            <p class="mt-1.5 font-head text-3xl font-bold text-ink">{{ formatMultiple(record.medianPeak) }}</p>
-            <p class="mt-1 text-[0.7rem] text-muted">the typical alert, not the best</p>
-          </li>
-        </ul>
+          <HcPanel :spotlight="false" class="mt-6 overflow-hidden">
+            <div v-if="!record.alerts.length" class="p-8 text-center text-sm text-muted">No alerts old enough to show yet.</div>
+            <div v-else class="overflow-x-auto">
+              <table class="w-full min-w-[34rem] text-left font-mono text-xs">
+                <thead class="border-b border-line-soft text-[0.6rem] uppercase tracking-widest text-muted">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 font-normal">Token</th>
+                    <th scope="col" class="px-4 py-3 font-normal">Date</th>
+                    <th scope="col" class="px-4 py-3 text-right font-normal">MC at alert</th>
+                    <th scope="col" class="px-4 py-3 text-right font-normal">Peak</th>
+                    <th scope="col" class="px-4 py-3 text-right font-normal">At 24h</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="a in alerts" :key="`${a.address}-${a.at}`" class="border-b border-line-soft/60 last:border-0">
+                    <td class="px-4 py-2.5">
+                      <a :href="dexLink(a)" target="_blank" rel="noopener" class="text-ink hover:text-lime">${{ a.symbol }}</a>
+                      <span class="ml-2 text-[0.6rem] uppercase text-muted">{{ a.chain }}</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-muted">{{ day(a.at) }}</td>
+                    <td class="px-4 py-2.5 text-right text-muted">{{ formatCompactUsd(a.marketCap) }}</td>
+                    <td class="px-4 py-2.5 text-right" :class="tone(a.peak)">{{ a.peak === null ? '-' : formatMultiple(a.peak) }}</td>
+                    <td class="px-4 py-2.5 text-right" :class="tone(a.day)">{{ a.day === null ? '-' : formatMultiple(a.day) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-4 py-3">
+              <p class="text-[0.7rem] text-muted">Peak is the best of the 1h, 6h and 24h checks. Not financial advice.</p>
+              <button
+                v-if="record.alerts.length > 12"
+                type="button"
+                class="font-mono text-[0.65rem] uppercase tracking-widest text-muted hover:text-lime"
+                @click="showAll = !showAll"
+              >{{ showAll ? 'Show less' : `Show all ${record.alerts.length}` }}</button>
+            </div>
+          </HcPanel>
 
-        <HcPanel :spotlight="false" class="mt-6 overflow-hidden">
-          <div v-if="!record.alerts.length" class="p-8 text-center text-sm text-muted">No alerts old enough to show yet.</div>
-          <div v-else class="overflow-x-auto">
-            <table class="w-full min-w-[34rem] text-left font-mono text-xs">
-              <thead class="border-b border-line-soft text-[0.6rem] uppercase tracking-widest text-muted">
-                <tr>
-                  <th scope="col" class="px-4 py-3 font-normal">Token</th>
-                  <th scope="col" class="px-4 py-3 font-normal">Date</th>
-                  <th scope="col" class="px-4 py-3 text-right font-normal">MC at alert</th>
-                  <th scope="col" class="px-4 py-3 text-right font-normal">Peak</th>
-                  <th scope="col" class="px-4 py-3 text-right font-normal">At 24h</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="a in alerts" :key="`${a.address}-${a.at}`" class="border-b border-line-soft/60 last:border-0">
-                  <td class="px-4 py-2.5">
-                    <a :href="dexLink(a)" target="_blank" rel="noopener" class="text-ink hover:text-lime">${{ a.symbol }}</a>
-                    <span class="ml-2 text-[0.6rem] uppercase text-muted">{{ a.chain }}</span>
-                  </td>
-                  <td class="px-4 py-2.5 text-muted">{{ day(a.at) }}</td>
-                  <td class="px-4 py-2.5 text-right text-muted">{{ formatCompactUsd(a.marketCap) }}</td>
-                  <td class="px-4 py-2.5 text-right" :class="tone(a.peak)">{{ a.peak === null ? '-' : formatMultiple(a.peak) }}</td>
-                  <td class="px-4 py-2.5 text-right" :class="tone(a.day)">{{ a.day === null ? '-' : formatMultiple(a.day) }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-4 py-3">
-            <p class="text-[0.7rem] text-muted">Peak is the best of the 1h, 6h and 24h checks. Not financial advice.</p>
-            <button
-              v-if="record.alerts.length > 12"
-              type="button"
-              class="font-mono text-[0.65rem] uppercase tracking-widest text-muted hover:text-lime"
-              @click="showAll = !showAll"
-            >{{ showAll ? 'Show less' : `Show all ${record.alerts.length}` }}</button>
-          </div>
-        </HcPanel>
+        </template>
 
-        <section aria-labelledby="callers-title" class="mt-14">
+        <section v-if="hasCallers" aria-labelledby="callers-title" :class="hasRecord ? 'mt-14' : ''">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p class="hc-label text-lime">Top callers</p>
@@ -225,7 +236,7 @@ useSeoMeta({
         </section>
       </template>
 
-      <section id="intel-lookup" aria-labelledby="tools-title" class="mt-14 scroll-mt-[calc(var(--nav-h)+1rem)]">
+      <section id="intel-lookup" aria-labelledby="tools-title" class="scroll-mt-[calc(var(--nav-h)+1rem)]" :class="hasRecord || hasCallers ? 'mt-14' : ''">
         <p class="hc-label text-lime">Live intel</p>
         <h2 id="tools-title" class="mt-2 font-head text-3xl font-bold uppercase italic text-ink md:text-4xl">Run a <span class="text-lime">check.</span></h2>
         <p class="mt-3 max-w-2xl text-sm text-muted">
