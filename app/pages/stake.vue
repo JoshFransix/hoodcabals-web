@@ -75,7 +75,7 @@ const perks = computed(() => [
 
 useSeoMeta({
   title: 'Stake · HOOD CABALS',
-  description: 'Lock your Hood Cabals for daily XP and double weight in XP pools. Your tier and rooms stay.',
+  description: 'Lock your Hood Cabals for daily XP, or join reward pools that pay out every day. Your tier and rooms stay.',
 })
 </script>
 
@@ -204,6 +204,8 @@ useSeoMeta({
           </HcPanel>
         </div>
       </template>
+
+      <PoolsSection />
     </div>
   </section>
 </template>
