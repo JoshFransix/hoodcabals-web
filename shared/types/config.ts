@@ -23,5 +23,5 @@ export interface CabalConfig {
   access: { grantDays: number }
   /** Missing from bot builds before hard staking */
   staking?: { contract: string | null; chainId: number; dailyXpPerNft: number; poolWeight: number }
-  pools?: { partnerFeeBps: number; partnerFeeCapUsdc: number; payoutChain: string; payoutToken: string }
+  pools?: { partnerFeeBps: number; partnerFeeCapUsdc: number; payoutChain: string; payoutToken: string; applyMinUsdc?: number; applyMaxDays?: number }
 }

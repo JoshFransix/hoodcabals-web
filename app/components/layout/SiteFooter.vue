@@ -53,6 +53,7 @@ const socials = [
           <li v-for="s in sections" :key="s.href">
             <a :href="s.href" class="text-sm text-muted transition-colors hover:text-lime">{{ s.label }}</a>
           </li>
+          <li><NuxtLink to="/partners" class="text-sm text-muted transition-colors hover:text-lime">Partner pools</NuxtLink></li>
         </ul>
       </nav>
 

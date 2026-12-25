@@ -28,3 +28,31 @@ export interface MyPools {
   hasBotWallet: boolean
   linked: boolean
 }
+
+export interface PoolApplicationInput {
+  collectionName: string
+  collectionContract: string
+  totalUsdc: number
+  durationDays: number
+  link: string
+  contact: string
+  notes: string
+}
+
+export interface MyApplication {
+  id: number
+  collection: string
+  contract: string
+  total: string
+  fee: string
+  durationDays: number
+  status: 'pending' | 'approved' | 'rejected' | 'withdrawn'
+  reviewNote: string | null
+  createdAt: string
+  pool: null | {
+    id: number
+    status: 'draft' | 'active' | 'ended' | 'cancelled'
+    endAt: string | null
+    funding: null | { address: string; usdcNeeded: string; usdc: string; solNeeded: string; sol: string; enough: boolean }
+  }
+}

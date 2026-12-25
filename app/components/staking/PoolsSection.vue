@@ -113,5 +113,9 @@ async function act(p: PublicPool, action: 'join' | 'leave') {
         </div>
       </HcPanel>
     </div>
+
+    <p class="mt-5 text-sm text-muted">
+      Run an NFT project? <NuxtLink to="/partners" class="text-lime hover:underline">Start a USDC pool for your holders.</NuxtLink>
+    </p>
   </section>
 </template>
