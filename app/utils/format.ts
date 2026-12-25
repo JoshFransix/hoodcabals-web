@@ -15,3 +15,15 @@ export const fixedFormatter = (decimals: number) => (n: number) =>
 
 export const formatUsd = (n: number) =>
   n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: n < 10 ? 2 : 0 })
+
+export function formatCompactUsd(n: number | null | undefined): string {
+  if (n === null || n === undefined || !Number.isFinite(n)) return '-'
+  return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: n >= 1000 ? 1 : 2 })
+}
+
+export const formatMultiple = (x: number) => (x >= 10 ? `${Math.round(x)}x` : `${x.toFixed(1)}x`)
+
+export function formatPrice(n: number | null | undefined): string {
+  if (n === null || n === undefined) return '-'
+  return `$${n.toLocaleString('en-US', { maximumFractionDigits: decimalsFor(n) + 2 })}`
+}

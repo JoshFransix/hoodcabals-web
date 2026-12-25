@@ -26,7 +26,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Home', to: '/', icon: 'home' },
   { label: 'Dossier', to: '/dossier', icon: 'dossier' },
   { label: 'Missions', to: '/missions', icon: 'missions' },
-  { label: 'HCI', to: '/hci', icon: 'intel', soon: true },
+  { label: 'HCI', to: '/hci', icon: 'intel' },
   { label: 'Spin', to: '/spin', icon: 'spin' },
   { label: 'Leaderboard', to: '/leaderboard', icon: 'leaderboard' },
   { label: 'Stake', to: '/stake', icon: 'stake' },
